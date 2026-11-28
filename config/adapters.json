@@ -1,0 +1,8 @@
+{
+  "source": "koda24-cell/koda24-cell-illustration-ai-studio",
+  "revision": "dab2ce3cc8cc85e5d4ec27e33472fe872086b827",
+  "runtimes": {
+    "photocraft": "ghcr.io/koda24-cell/illustration-ai-studio-cpu@sha256:c1f54d7d6d0c1396b6eb099da35b9b98ead5f8998205dd54e28e843ec90c7840",
+    "vectorcraft": "ghcr.io/koda24-cell/illustration-ai-studio-cpu@sha256:4cea0afc26cffef8fc53d2cfb4660789a7af6380315df7f75c507c2b67d02ace"
+  }
+}
