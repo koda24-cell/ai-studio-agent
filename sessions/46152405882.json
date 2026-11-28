@@ -1,0 +1,67 @@
+{
+  "goal": {
+    "goal": "公開テストの画像とベクターを編集し、成果物を台帳化する",
+    "profile": "public-fixture"
+  },
+  "completed": [
+    {
+      "engine": "photocraft",
+      "files": {
+        "after.png": {
+          "sha256": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+          "bytes": 1057,
+          "size": [
+            64,
+            48
+          ],
+          "mode": "RGB"
+        },
+        "reopened.png": {
+          "sha256": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+          "bytes": 1057,
+          "size": [
+            64,
+            48
+          ],
+          "mode": "RGB"
+        },
+        "editable.pcraft": {
+          "sha256": "e285dabc0457d37e8b2860a40aad7e0e6fad7baf77870501d2ad92d463b56eb9",
+          "bytes": 20654
+        },
+        "format.psd": {
+          "sha256": "3a97715f89ea1b71dab2bb0ca6e71107ddee07a71f65ea5f6e47f1572b7709ed",
+          "bytes": 6120
+        },
+        "format.psb": {
+          "sha256": "9a6fbb7e9d86efc6f32b3e1f3645a98915629c29ac460ff3873cbf020451c849",
+          "bytes": 7348
+        },
+        "format-psd.png": {
+          "sha256": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+          "bytes": 1057,
+          "size": [
+            64,
+            48
+          ],
+          "mode": "RGB"
+        },
+        "format-psb.png": {
+          "sha256": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+          "bytes": 1057,
+          "size": [
+            64,
+            48
+          ],
+          "mode": "RGB"
+        }
+      },
+      "runtime": "ghcr.io/koda24-cell/illustration-ai-studio-cpu@sha256:c1f54d7d6d0c1396b6eb099da35b9b98ead5f8998205dd54e28e843ec90c7840",
+      "source_run": "https://github.com/koda24-cell/ai-studio-agent/actions/runs/46152405882",
+      "completed_at": 1795874467
+    }
+  ],
+  "failures": {},
+  "current": null,
+  "actions_url": "https://github.com/koda24-cell/ai-studio-agent/actions/runs/46152405882"
+}
