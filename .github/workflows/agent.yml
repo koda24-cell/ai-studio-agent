@@ -1,0 +1,95 @@
+name: Production Agent
+on:
+  push:
+    branches: [gpt/agent-foundation, main]
+    paths: [agent.py, config/adapters.json, .github/workflows/agent.yml]
+  workflow_dispatch:
+    inputs:
+      session:
+        description: Existing session ID, or blank for a new synthetic fixture
+        type: string
+      cursor:
+        description: Next stage
+        type: string
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest -v
+  production:
+    needs: validate
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    concurrency:
+      group: production-${{ inputs.session || github.run_id }}
+      cancel-in-progress: false
+    env:
+      SESSION: ${{ inputs.session || github.run_id }}
+      CURSOR: ${{ inputs.cursor || '0' }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: koda24-cell/koda24-cell-illustration-ai-studio
+          ref: dab2ce3cc8cc85e5d4ec27e33472fe872086b827
+          path: upstream-studio
+          persist-credentials: false
+      - name: Load saved public session
+        run: |
+          [[ "$SESSION" =~ ^[0-9]+$ && "$CURSOR" =~ ^[0-2]$ ]]
+          git fetch origin agent-state
+          git worktree add --detach work-state FETCH_HEAD
+          checkpoint="work-state/sessions/$SESSION.json"
+          if [ -f "$checkpoint" ]; then
+            saved=$(jq '.completed | length' "$checkpoint")
+            if [ "$saved" -gt "$CURSOR" ]; then
+              echo "duplicate=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          fi
+          test "$CURSOR" = 0 || test -s "$checkpoint"
+      - name: Execute one planned stage
+        if: env.duplicate != 'true'
+        run: python agent.py "work-state/sessions/$SESSION.json" upstream-studio public-results "$CURSOR"
+      - uses: actions/upload-artifact@v4
+        if: env.duplicate != 'true'
+        with:
+          name: public-fixture-${{ env.CURSOR }}
+          path: public-results/
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Persist checkpoint
+        if: env.duplicate != 'true'
+        run: |
+          cd work-state
+          git add "sessions/$SESSION.json" 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name=studio-agent -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Checkpoint $SESSION stage $CURSOR"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:agent-state; then exit 0; fi
+            git pull --rebase origin agent-state
+          done
+          exit 1
+      - name: Dispatch the next stage only after checkpoint publication
+        if: env.duplicate != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          checkpoint="work-state/sessions/$SESSION.json"
+          [ -f "$checkpoint" ] || exit 0
+          count=$(jq '.completed | length' "$checkpoint")
+          [ "$count" -eq "$((CURSOR + 1))" ] || exit 0
+          [ "$count" -lt 3 ] || exit 0
+          git fetch origin main
+          git show FETCH_HEAD:config/control.json | jq -e --argjson count "$count" '.enabled and .handoff and .max_handoffs >= $count' >/dev/null || exit 0
+          gh workflow run agent.yml --ref main -f session="$SESSION" -f cursor="$count"
