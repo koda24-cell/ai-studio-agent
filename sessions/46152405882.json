@@ -106,9 +106,41 @@
       "runtime": "ghcr.io/koda24-cell/illustration-ai-studio-cpu@sha256:4cea0afc26cffef8fc53d2cfb4660789a7af6380315df7f75c507c2b67d02ace",
       "source_run": "https://github.com/koda24-cell/ai-studio-agent/actions/runs/46152487271",
       "completed_at": 1795874514
+    },
+    {
+      "engine": "inventory",
+      "files": {
+        "photocraft/after.png": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+        "photocraft/reopened.png": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+        "photocraft/editable.pcraft": "e285dabc0457d37e8b2860a40aad7e0e6fad7baf77870501d2ad92d463b56eb9",
+        "photocraft/format.psd": "3a97715f89ea1b71dab2bb0ca6e71107ddee07a71f65ea5f6e47f1572b7709ed",
+        "photocraft/format.psb": "9a6fbb7e9d86efc6f32b3e1f3645a98915629c29ac460ff3873cbf020451c849",
+        "photocraft/format-psd.png": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+        "photocraft/format-psb.png": "4c28366d91df6c43015bbe5c859d064d1aa3828aeeef935e1c8fde1f96d92336",
+        "vectorcraft/after.svg": "f0dbe627adde8613eb5adda486830fe3f074bc29d2906bc1168cd4082f161187",
+        "vectorcraft/after.png": "ef40f768a94fae2847d1cedfff4b7aab30b30c6cfd3c438aa69fbb66c998688a",
+        "vectorcraft/reopened.png": "ef40f768a94fae2847d1cedfff4b7aab30b30c6cfd3c438aa69fbb66c998688a",
+        "vectorcraft/editable.vectorcraft": "c75c92b6596006fd2d7e7e60a153c5c2cba970b6d5022de8c8a763538e84d64c",
+        "vectorcraft/format.pdf": "233d3d715f8e2e742faf5794510b361dc3bbcbd3effc0bfa69b1647dcf5258b4",
+        "vectorcraft/format-pdf.png": "66b91cf1f305ba2f3b30c62d34a430ed21fb8b11f33551e305894b88a1956875"
+      },
+      "duplicate_content": [
+        [
+          "photocraft/after.png",
+          "photocraft/reopened.png",
+          "photocraft/format-psd.png",
+          "photocraft/format-psb.png"
+        ],
+        [
+          "vectorcraft/after.png",
+          "vectorcraft/reopened.png"
+        ]
+      ],
+      "source_run": "https://github.com/koda24-cell/ai-studio-agent/actions/runs/46152554628",
+      "completed_at": 1795874535
     }
   ],
   "failures": {},
   "current": null,
-  "actions_url": "https://github.com/koda24-cell/ai-studio-agent/actions/runs/46152487271"
+  "actions_url": "https://github.com/koda24-cell/ai-studio-agent/actions/runs/46152554628"
 }
